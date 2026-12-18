@@ -1,0 +1,176 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b80;
+        }
+
+        input {
+            padding: 12px;
+            margin: 8px 0;
+            width: 95%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #263b80;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #263b80;
+            color: white;
+        }
+
+        .delete {
+            background: #e63946;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <h3>Add Student</h3>
+
+    <input type="text" id="name" placeholder="Student Name">
+
+    <input type="text" id="email" placeholder="Email">
+
+    <input type="text" id="course" placeholder="Course">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <h3>Student List</h3>
+
+    <input type="text" id="search"
+        placeholder="Search Student..."
+        onkeyup="searchStudent()">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+    let students = [];
+
+    function addStudent() {
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let course = document.getElementById("course").value;
+
+        if (!name || !email || !course) {
+            alert("Please fill all fields");
+            return;
+        }
+
+        students.push({ name, email, course });
+
+        displayStudents();
+
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("course").value = "";
+    }
+
+    function displayStudents(data = students) {
+
+        let output = "";
+
+        data.forEach((student, index) => {
+
+            output += `
+                <tr>
+                    <td>${student.name}</td>
+                    <td>${student.email}</td>
+                    <td>${student.course}</td>
+                    <td>
+                        <button class="delete"
+                        onclick="deleteStudent(${index})">
+                        Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("studentList").innerHTML = output;
+    }
+
+    function deleteStudent(index) {
+
+        students.splice(index, 1);
+        displayStudents();
+    }
+
+    function searchStudent() {
+
+        let value = document.getElementById("search").value.toLowerCase();
+
+        let filtered = students.filter(student =>
+            student.name.toLowerCase().includes(value)
+        );
+
+        displayStudents(filtered);
+    }
+
+</script>
+
+</body>
+</html>
